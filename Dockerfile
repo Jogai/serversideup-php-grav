@@ -1,7 +1,7 @@
 # Grav CMS on FrankenPHP: Caddy and PHP 8.5 in one process, based on serversideup/php.
 # Pulled from ghcr.io (the same images as on Docker Hub) to stay clear of Docker Hub's pull limits.
 # Renovate bumps the version and digest below when serversideup publishes a release or rebuilds the tag.
-FROM ghcr.io/serversideup/php:8.5-frankenphp-alpine-v5.2.2@sha256:49a4f31dc03dc7f83077c574e877d70626953dae123ce74fa93dbb907af2a7fe
+FROM ghcr.io/serversideup/php:8.5-frankenphp-alpine-v5.2.4@sha256:b74e8688243c9f1c16f35c2875e2fd192232a36007235a9a6f769ceff906391c
 
 USER root
 
