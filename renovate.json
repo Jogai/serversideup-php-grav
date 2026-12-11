@@ -1,6 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    "customManagers:dockerfileVersions"
+  ],
   "description": "No schedule, one PR at a time, merged by GitHub auto-merge once the CI `build` check passes",
   "prConcurrentLimit": 1,
   "branchConcurrentLimit": 1,
