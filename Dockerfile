@@ -9,8 +9,11 @@ USER root
 # Added: gd (Grav's image processing), apcu (Grav's cache), intl and exif.
 # Removed: the database, queue and process-control extensions Grav never uses.
 # git is for the git-sync plugin.
+# APCu is compiled from PECL; its GitHub tags match the PECL releases.
+# renovate: datasource=github-tags depName=krakjoe/apcu extractVersion=^v(?<version>.+)$
+ARG APCU_VERSION=5.1.28
 RUN apk add --no-cache git \
- && install-php-extensions gd apcu intl exif \
+ && install-php-extensions gd apcu-${APCU_VERSION} intl exif \
  && cd /usr/local/etc/php/conf.d \
  && rm docker-php-ext-pdo_mysql.ini docker-php-ext-pdo_pgsql.ini docker-php-ext-redis.ini docker-php-ext-pcntl.ini
 

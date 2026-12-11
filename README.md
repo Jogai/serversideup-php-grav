@@ -82,6 +82,8 @@ Grav's nightly jobs (cache purge, backups) can run from the host's crontab:
 1. Renovate watches `ghcr.io/serversideup/php:8.5-frankenphp-alpine-v<version>` in the
    [`Dockerfile`](Dockerfile). It opens a PR for a new serversideup release (new tag) and for a
    rebuild of the current one (new digest, e.g. a PHP patch release or Alpine fixes).
+   It also watches the pinned APCu version (`APCU_VERSION`, from APCu's GitHub tags), which
+   the image compiles from PECL.
 2. The [CI](.github/workflows/ci.yml) workflow builds the image. There are no tests beyond that:
    if it builds, it ships.
 3. When the `build` check passes, GitHub's auto-merge merges the PR.
